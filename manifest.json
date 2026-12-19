@@ -1,0 +1,6 @@
+{
+  "name":"Watermark Studio","short_name":"Watermark",
+  "description":"Tambahkan watermark tanggal dan waktu ke foto secara lokal.",
+  "start_url":"./","scope":"./","display":"standalone","orientation":"portrait",
+  "background_color":"#f5f7fb","theme_color":"#101827","icons":[]
+}
