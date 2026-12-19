@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Tambahkan watermark tanggal dan waktu ke foto secara lokal di perangkat.">
+  <title>Watermark Studio</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Watermark Studio">
+        <span class="brand-mark">W</span>
+        <span>Watermark Studio</span>
+      </a>
+      <span class="local-badge"><span></span> Diproses lokal</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">PHOTO TOOLKIT</p>
+      <h1>Watermark foto,<br><span>tanpa ribet.</span></h1>
+      <p class="intro-copy">Tambahkan tanggal dan waktu ke satu atau banyak foto langsung dari perangkat.</p>
+    </section>
+
+    <nav class="steps" aria-label="Tahapan">
+      <div class="step active" data-step="1"><span>1</span><small>Foto</small></div>
+      <i></i>
+      <div class="step" data-step="2"><span>2</span><small>Waktu</small></div>
+      <i></i>
+      <div class="step" data-step="3"><span>3</span><small>Watermark</small></div>
+      <i></i>
+      <div class="step" data-step="4"><span>4</span><small>Hasil</small></div>
+    </nav>
+
+    <section class="page active" id="page-1">
+      <div class="page-heading"><div><p class="eyebrow">LANGKAH 01</p><h2>Pilih foto</h2><p>Pilih satu foto atau beberapa sekaligus.</p></div><span class="counter" id="photo-count">0 foto</span></div>
+      <label class="upload-box" for="photo-input">
+        <span class="upload-icon">＋</span>
+        <strong>Pilih foto dari perangkat</strong>
+        <small>JPG, PNG, atau WebP · Bisa pilih banyak</small>
+        <span class="button button-primary">Pilih Foto</span>
+      </label>
+      <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <div id="photo-list" class="photo-list"></div>
+      <div class="page-actions"><span></span><button class="button button-primary" id="to-time" disabled>Lanjutkan <span>→</span></button></div>
+    </section>
+
+    <section class="page" id="page-2">
+      <div class="page-heading"><div><p class="eyebrow">LANGKAH 02</p><h2>Atur waktu</h2><p>Tentukan tanggal dan waktu yang ditampilkan.</p></div></div>
+      <div class="choice-list">
+        <label class="choice-card selected"><input type="radio" name="time-mode" value="exif" checked><span class="choice-radio"></span><span><strong>Otomatis dari foto (EXIF)</strong><small>Gunakan waktu pengambilan foto jika tersedia.</small></span><span class="choice-icon">◷</span></label>
+        <label class="choice-card"><input type="radio" name="time-mode" value="manual"><span class="choice-radio"></span><span><strong>Atur secara manual</strong><small>Gunakan tanggal dan waktu pilihan Anda.</small></span><span class="choice-icon">✎</span></label>
+      </div>
+      <div class="settings-panel hidden" id="manual-settings">
+        <label class="field-label" for="manual-date">Tanggal</label><input class="field" type="date" id="manual-date">
+        <label class="field-label" for="manual-time">Waktu</label><input class="field" type="time" step="1" id="manual-time">
+        <label class="toggle-row"><input type="checkbox" id="same-time" checked><span>Gunakan waktu yang sama untuk semua foto</span></label>
+      </div>
+      <div class="info-note">Mode otomatis membaca metadata yang tersedia. Jika waktu EXIF tidak ditemukan, Anda dapat menggunakan waktu manual sebagai pengganti.</div>
+      <div class="page-actions"><button class="button button-quiet" data-back="1">← Kembali</button><button class="button button-primary" id="to-style">Lanjutkan <span>→</span></button></div>
+    </section>
+
+    <section class="page" id="page-3">
+      <div class="page-heading"><div><p class="eyebrow">LANGKAH 03</p><h2>Tampilan watermark</h2><p>Atur posisi dan gaya tanggal pada foto.</p></div></div>
+      <div class="preview-wrap"><div class="preview-image" id="preview-image"><span id="preview-text">19-12-2026 14:30:00</span></div><small>Pratinjau watermark</small></div>
+      <div class="setting-group"><label class="field-label">Posisi watermark</label><div class="position-grid" id="positions">
+        <button data-position="top-left" aria-label="Kiri atas">↖</button><button data-position="top-center" aria-label="Tengah atas">↑</button><button data-position="top-right" aria-label="Kanan atas">↗</button>
+        <button data-position="middle-left" aria-label="Kiri tengah">←</button><button data-position="middle-center" aria-label="Tengah">•</button><button data-position="middle-right" aria-label="Kanan tengah">→</button>
+        <button data-position="bottom-left" aria-label="Kiri bawah">↙</button><button data-position="bottom-center" aria-label="Tengah bawah">↓</button><button class="selected" data-position="bottom-right" aria-label="Kanan bawah">↘</button>
+      </div></div>
+      <div class="setting-group"><div class="range-heading"><label class="field-label" for="font-size">Ukuran teks</label><output id="font-size-value">24 px</output></div><input id="font-size" type="range" min="12" max="64" value="24"></div>
+      <div class="setting-group"><div class="range-heading"><label class="field-label" for="opacity">Transparansi</label><output id="opacity-value">90%</output></div><input id="opacity" type="range" min="20" max="100" value="90"></div>
+      <details class="advanced"><summary>Pengaturan lanjutan</summary><div class="advanced-content">
+        <label class="field-label" for="font-color">Warna teks</label><input type="color" id="font-color" value="#ffffff">
+        <label class="field-label" for="font-family">Jenis font</label><select class="field" id="font-family"><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="monospace">Monospace</option></select>
+        <label class="toggle-row"><input type="checkbox" id="text-shadow" checked><span>Bayangan teks agar mudah dibaca</span></label>
+        <label class="field-label" for="date-format">Format tanggal dan waktu</label><select class="field" id="date-format"><option value="dd-mm-yyyy hh:mm:ss">19-12-2026 14:30:00</option><option value="dd/mm/yyyy hh:mm">19/12/2026 14:30</option><option value="yyyy-mm-dd hh:mm:ss">2026-12-19 14:30:00</option><option value="dd mmm yyyy hh:mm">19 Dec 2026 14:30</option></select>
+      </div></details>
+      <div class="page-actions"><button class="button button-quiet" data-back="2">← Kembali</button><button class="button button-primary" id="to-result">Lanjutkan <span>→</span></button></div>
+    </section>
+
+    <section class="page" id="page-4">
+      <div class="page-heading"><div><p class="eyebrow">LANGKAH 04</p><h2>Proses & unduh</h2><p>Periksa pengaturan lalu buat foto watermark.</p></div></div>
+      <div class="summary-card" id="summary"></div>
+      <button class="button button-primary button-full" id="process-button">✦ Proses watermark</button>
+      <div class="progress-wrap hidden" id="progress-wrap"><div class="progress-heading"><strong id="progress-label">Memproses foto…</strong><span id="progress-count">0/0</span></div><div class="progress-track"><span id="progress-bar"></span></div></div>
+      <div class="result-panel hidden" id="result-panel"><div class="result-icon">✓</div><h3>Proses selesai</h3><p id="result-message"></p><div id="result-list"></div><button class="button button-primary button-full" id="download-all">↓ Unduh semua foto</button></div>
+      <div class="page-actions"><button class="button button-quiet" data-back="3">← Kembali</button><button class="button button-quiet" id="start-over">Mulai ulang</button></div>
+    </section>
+
+    <footer>Foto Anda tidak diunggah. Semua proses dilakukan di perangkat ini.</footer>
+  </main>
+  <script src="./js/app.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>
+</body>
+</html>
